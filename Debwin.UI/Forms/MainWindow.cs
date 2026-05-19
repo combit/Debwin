@@ -57,6 +57,7 @@ namespace Debwin.UI
 
         private int _ctrlLeft1, _ctrlLeft2, _ctrlTop1, _ctrlTop2;
         private Screen _currentScreenBeforeMinimize;
+        private FormWindowState _windowStateBeforeMinimize = FormWindowState.Normal;
 
         public IDockContent GetContent(string persistString)
         {
@@ -248,11 +249,17 @@ namespace Debwin.UI
 
         private void ActivateWindow()
         {
-            this.Show();
-            if (this.WindowState == FormWindowState.Minimized)
-                this.WindowState = FormWindowState.Normal;
+            if (this.WindowState == FormWindowState.Minimized || !this.Visible)
+                RestoreWindow();
             else
                 this.Activate();
+        }
+
+        private void RestoreWindow()
+        {
+            this.Show();
+            this.WindowState = _windowStateBeforeMinimize;
+            this.Activate();
         }
 
         public void SetupKeyboardHooks()
@@ -466,6 +473,10 @@ namespace Debwin.UI
 
         private void MainWindow_Resize(object sender, EventArgs e)
         {
+            if (this.WindowState != FormWindowState.Minimized)
+            {
+                _windowStateBeforeMinimize = this.WindowState;
+            }
             if (this.WindowState == FormWindowState.Minimized && _userPreferences.MainWindowHideOnMinimize)
             {
                 this.Hide();
@@ -563,9 +574,7 @@ namespace Debwin.UI
         {
             if (((MouseEventArgs)e).Button == MouseButtons.Left)
             {
-                this.WindowState = FormWindowState.Minimized;
-                this.Show();
-                this.WindowState = FormWindowState.Normal;
+                RestoreWindow();
             }
         }
 

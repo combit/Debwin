@@ -38,7 +38,15 @@ namespace Debwin.UI
             IUserPreferences userPreferences;
             if (File.Exists(configFile))
             {
-                userPreferences = UserPreferences.LoadFromFile(configFile);
+                try
+                {
+                    userPreferences = UserPreferences.LoadFromFile(configFile);
+                }
+                catch (Exception)
+                {
+                    // The user preferences are corrupted, load defaults and overwrite the file on exit
+                    userPreferences = new UserPreferences();
+                }
             }
             else
             {
