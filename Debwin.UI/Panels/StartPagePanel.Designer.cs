@@ -34,6 +34,7 @@
             this.btnStartLLLog = new System.Windows.Forms.Label();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.btnStartCrmLog = new System.Windows.Forms.Label();
+            this.btnStartCrmWebLog = new System.Windows.Forms.Label();
             this.btnOpenFromClipboard = new System.Windows.Forms.Label();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
@@ -118,14 +119,16 @@
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.ColumnCount = 4;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.ColumnCount = 5;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
             this.tableLayoutPanel1.Controls.Add(this.btnStartLLCPLog, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.btnStartCrmLog, 2, 0);
-            this.tableLayoutPanel1.Controls.Add(this.btnStartRSLog, 3, 0);
+            this.tableLayoutPanel1.Controls.Add(this.btnStartCrmWebLog, 3, 0);
+            this.tableLayoutPanel1.Controls.Add(this.btnStartRSLog, 4, 0);
             this.tableLayoutPanel1.Controls.Add(this.btnStartLLLog, 0, 0);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 55);
@@ -154,6 +157,26 @@
             this.btnStartCrmLog.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnStartCrmLog.UseMnemonic = false;
             this.btnStartCrmLog.Click += new System.EventHandler(this.btnStartCrmLog_Click);
+            // 
+            // btnStartCrmWebLog
+            // 
+            this.btnStartCrmWebLog.AllowDrop = true;
+            this.btnStartCrmWebLog.BackColor = System.Drawing.Color.OldLace;
+            this.btnStartCrmWebLog.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnStartCrmWebLog.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnStartCrmWebLog.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnStartCrmWebLog.Font = new System.Drawing.Font("Segoe UI Light", 12F);
+            this.btnStartCrmWebLog.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.btnStartCrmWebLog.Location = new System.Drawing.Point(831, 6);
+            this.btnStartCrmWebLog.Margin = new System.Windows.Forms.Padding(6);
+            this.btnStartCrmWebLog.Name = "btnStartCrmWebLog";
+            this.btnStartCrmWebLog.Padding = new System.Windows.Forms.Padding(5);
+            this.btnStartCrmWebLog.Size = new System.Drawing.Size(263, 97);
+            this.btnStartCrmWebLog.TabIndex = 8;
+            this.btnStartCrmWebLog.Text = "Capture combit CRM.Web Log";
+            this.btnStartCrmWebLog.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnStartCrmWebLog.UseMnemonic = false;
+            this.btnStartCrmWebLog.Click += new System.EventHandler(this.btnStartCrmWebLog_Click);
             // 
             // btnOpenFromClipboard
             // 
@@ -261,6 +284,7 @@
         private System.Windows.Forms.Label btnOpenFromClipboard;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.Label btnStartCrmLog;
+        private System.Windows.Forms.Label btnStartCrmWebLog;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
         private System.Windows.Forms.Label btnStartLLCPLog;
     }

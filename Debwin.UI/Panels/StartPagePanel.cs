@@ -188,6 +188,22 @@ namespace Debwin.UI.Panels
             nativeMessageCollector.Start();
         }
 
+        private void btnStartCrmWebLog_Click(object sender, EventArgs e)
+        {
+            var logController = InitializeLogController("CRM.Web", 4792);
+            StartLogController(logController);
+
+            // Add additional Source+Parser for default debugging of LL (for LL jobs without a .NET logger)
+            var nativeMessageCollector = new DefaultMessageCollector()
+            {
+                Source = new CombitUdpMessageSource() { Port = 9174 },
+                Parser = new ListLabelBinaryMessageParser()
+            };
+
+            logController.AddMessageCollector(nativeMessageCollector);
+            nativeMessageCollector.Start();
+        }
+
         /// <summary>Handles messages that the panel receives from other applications, e.g. commands from the cRM.</summary>
         private IntPtr ExternalMessageListener(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
         {
@@ -337,6 +353,7 @@ namespace Debwin.UI.Panels
                 if (!File.Exists(exeName))
                 {
                     tableLayoutPanel1.Controls.Remove(this.btnStartCrmLog);
+                    tableLayoutPanel1.Controls.Remove(this.btnStartCrmWebLog);
                     tableLayoutPanel1.ColumnCount = 2;
                 }
             }
@@ -351,6 +368,10 @@ namespace Debwin.UI.Panels
                 else if (Environment.CommandLine.Contains("/reportserver"))
                 {
                     btnStartRSLog_Click(null, null);
+                }
+                else if (Environment.CommandLine.Contains("/crmweb"))
+                {
+                    btnStartCrmWebLog_Click(null, null);
                 }
                 else
                 {

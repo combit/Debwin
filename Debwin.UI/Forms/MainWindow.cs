@@ -120,6 +120,7 @@ namespace Debwin.UI
             theme.Measures.DockPadding = 0;
 
             dockPanel1.Theme = theme;
+            dockPanel1.DocumentStyle = DocumentStyle.DockingMdi;   // DockPanelSuite >= 3.1 defaults to DockingWindow, which breaks ToolStrip shortcuts (F3 etc.) of the log panels in an MDI container
             _filterPanel = new FilterPanel(_userPreferences);
             _filterPanel.RequestedFilter += filterPanel_RequestedFilter;
             _logControllerPanel = new LogControllerPanel(_debwinController);

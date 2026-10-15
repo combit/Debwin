@@ -5,8 +5,7 @@
 function MergeAssemblies
 {
     param([string] $outputFile, [string] $mainAssembly, [string[]] $refDlls)
-    $ilmergePath = $PSScriptRoot + "\packages\ILMerge.3.0.41\tools\net452\ILMerge.exe"
-
+    $ilmergePath = $PSScriptRoot + "\ILMerge\ILMerge.exe"
 
     if (!(Test-Path($ilmergePath))) {
         Write-Error "ILMerge was not found ($ilmergePath)"
