@@ -231,7 +231,9 @@ namespace combit.DebwinExtensions.Parsers
                 };
             }
 
-            return null;
+            // #82493: No earlier message to append to (e.g. the first line has an unknown format):
+            // show the line unparsed instead of failing - otherwise every following line fails, too.
+            return new LogMessage(msg) { Level = LogLevel.Debug };
         }
 
         private bool ParseTimestamp(string msg, int offset, bool withDate, out DateTime? timestamp)

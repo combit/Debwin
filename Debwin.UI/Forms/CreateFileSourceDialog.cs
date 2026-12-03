@@ -169,7 +169,11 @@ namespace Debwin.UI.Forms
                 }
 
                 // cRM or has the CXUT22 / CMLL31 / ... format?
-                if (Regex.IsMatch(log, @"^cRM.+:", RegexOptions.Singleline) || Regex.IsMatch(log, @"^C[MX][A-Z]{2}\d{2}.{2}:.*", RegexOptions.Singleline))
+                // #82493: also accept any module name (e.g. "SetupUsr", "cRM     ") as long as the line structure matches:
+                // module (8 chars) ": " [yyyy-mm-dd ] hh:mm:ss.iii thread/cpu counter
+                if (Regex.IsMatch(log, @"^cRM.+:", RegexOptions.Singleline)
+                    || Regex.IsMatch(log, @"^C[MX][A-Z]{2}\d{2}.{2}:.*", RegexOptions.Singleline)
+                    || Regex.IsMatch(log, @"^[^\r\n]{8}: (?:\d{4}-\d{2}-\d{2} )?\d{2}:\d{2}:\d{2}\.\d{3} [0-9A-Fa-f]{8}/[0-9A-Fa-f]{2} \d "))
                 {
                     lstLogType.SelectedIndex = 3;
                     return true;

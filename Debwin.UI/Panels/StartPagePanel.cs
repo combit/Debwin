@@ -354,7 +354,8 @@ namespace Debwin.UI.Panels
                 {
                     tableLayoutPanel1.Controls.Remove(this.btnStartCrmLog);
                     tableLayoutPanel1.Controls.Remove(this.btnStartCrmWebLog);
-                    tableLayoutPanel1.ColumnCount = 2;
+                    tableLayoutPanel1.ColumnCount = 3;
+                    tableLayoutPanel1.SetColumn(this.btnStartRSLog, 2);
                 }
             }
             if (!_hasProcessedCommandLineArgs)
